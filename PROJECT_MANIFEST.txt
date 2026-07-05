@@ -1,0 +1,15 @@
+Purple China Journey v6 project manifest
+
+Core files:
+- index.html
+- assets/css/styles.css
+- assets/js/app.js
+- assets/img/kuromi-cutout.png
+- data/complete_dataset_v6.json
+- data/china_regions.json
+- data/snack_choices_408.json
+- manifest.webmanifest
+- sw.js
+- main.py
+
+This directory can be uploaded to GitHub Pages as a static project.

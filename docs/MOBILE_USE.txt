@@ -1,0 +1,7 @@
+紫境食旅 v6 手机访问说明
+
+1. 电脑和手机连接同一个 Wi-Fi。
+2. 在项目根目录运行：python3 main.py
+3. 终端会输出 Phone URL，同时生成 mobile_qr.png。
+4. 用安卓或 iOS 浏览器打开 Phone URL；iOS 建议使用 Safari。
+5. GitHub Pages 部署后，手机可直接打开 Pages 链接，无需局域网。

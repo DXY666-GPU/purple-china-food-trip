@@ -1,0 +1,50 @@
+{
+  "version": "v6_checked_mobile",
+  "regions": 34,
+  "foods": 680,
+  "attractions": 680,
+  "snack_choices": 408,
+  "total_records": 1768,
+  "tag_rules": {
+    "taste_tags": [
+      "甜品",
+      "清淡",
+      "偏辣",
+      "爆辣",
+      "咸香",
+      "酸爽",
+      "鲜香"
+    ],
+    "scene_tags": [
+      "早餐",
+      "午餐",
+      "晚餐",
+      "夜市",
+      "街头小吃",
+      "正餐",
+      "主食",
+      "肉食",
+      "海鲜",
+      "素食友好",
+      "饮品",
+      "伴手礼",
+      "多人餐"
+    ],
+    "description": "tasteTags 只放口味标签，不再混入省份名；省份写入 province/shortProvince/allTags。"
+  },
+  "validation": {
+    "status": "passed",
+    "checks": [
+      "34 regions",
+      "20 foods per region",
+      "20 attractions per region",
+      "408 snack choice records",
+      "unique IDs",
+      "prices monotonic",
+      "tasteTags whitelist",
+      "coordinates present",
+      "filter tags have candidates"
+    ]
+  },
+  "notes": "价格、门票、坐标为课程项目展示参考数据，不代表实时门店价格或导航坐标。"
+}

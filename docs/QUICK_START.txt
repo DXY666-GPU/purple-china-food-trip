@@ -1,0 +1,10 @@
+紫境食旅 v5 快速启动
+
+1. 解压项目压缩包。
+2. 进入项目目录。
+3. 运行：python3 main.py
+4. 浏览器打开终端显示的本地地址。
+
+不要直接双击 index.html，因为浏览器可能阻止 fetch 读取 data/ 目录下的 JSON 数据。
+
+GitHub Pages：上传完整目录，保留 assets 与 data 目录。

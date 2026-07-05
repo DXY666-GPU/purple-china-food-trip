@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ede7ff" />
+  <meta name="description" content="覆盖中国34个省级行政区、680种美食与680个景点的预算美食推荐与错峰旅行规划前端网站。" />
+  <title>紫境食旅 · 中国美食与旅行规划</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/img/app-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="紫境食旅" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="返回首页">
+      <span class="brand-mark">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M22 23C16 13 18 5 22 5c5 0 8 8 10 15C34 12 37 5 42 5c4 0 6 8 0 18 6 4 10 11 10 19 0 11-9 17-20 17S12 53 12 42c0-8 4-15 10-19Z" fill="currentColor" opacity=".92"/>
+          <circle cx="25" cy="37" r="2.2" fill="#fff"/><circle cx="39" cy="37" r="2.2" fill="#fff"/>
+          <path d="M27 45c3 2 7 2 10 0" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M44 15l4-6 2 7 7 2-6 4 1 7-6-4-6 3 2-7-5-5 7-1Z" fill="#f9c5ff"/>
+        </svg>
+      </span>
+      <span>
+        <strong>紫境食旅</strong>
+        <small>Purple China Journey</small>
+      </span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="主导航">
+      <a href="#budget">预算美食</a>
+      <a href="#location">定位推荐</a>
+      <a href="#planner">旅行规划</a>
+      <a href="#explore">省域资料</a>
+      <a href="#insights">数据看板</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="icon-button" id="favoriteToggle" title="查看收藏" aria-label="查看收藏">
+        <span>♡</span><b id="favoriteCount">0</b>
+      </button>
+      <button class="menu-button" id="menuButton" aria-label="打开菜单">☰</button>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#budget">预算美食</a>
+    <a href="#location">定位推荐</a>
+    <a href="#planner">旅行规划</a>
+    <a href="#explore">省域资料</a>
+    <a href="#insights">数据看板</a>
+  </div>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span>覆盖中国 34 个省级行政区</div>
+        <h1>开启一场梦幻旅程</h1>
+        <p>梦幻紫色、地方风味、预算友好、错峰路线、附近美食、地图点位、景点清单、口味筛选、选择困难症救星，一站式安排你的今日灵感与下一趟旅行。</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#planner">开始规划旅程 <span>→</span></a>
+          <a class="ghost-button" href="#explore">浏览全国资料</a>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div><strong>34</strong><span>省级行政区</span></div>
+          <div><strong>680</strong><span>特色美食</span></div>
+          <div><strong>680</strong><span>代表景点</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="旅行主题插画">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="phone-mockup">
+          <div class="phone-speaker"></div>
+          <div class="mini-status"><span>09:41</span><span>● ● ●</span></div>
+          <div class="mini-hero">
+            <span>今日灵感</span>
+            <strong>杭州 · 轻松 3 日</strong>
+            <small>人均预算 ¥1,280</small>
+          </div>
+          <div class="mini-card">
+            <i>01</i><div><b>西湖环线</b><small>晨游 · 避开高峰</small></div><span>›</span>
+          </div>
+          <div class="mini-card">
+            <i>02</i><div><b>龙井茶香</b><small>午后 · 山村漫步</small></div><span>›</span>
+          </div>
+          <div class="mini-foods">
+            <span>东坡肉</span><span>片儿川</span><span>定胜糕</span>
+          </div>
+          <div class="mini-bottom"><span>⌂</span><span>⌖</span><span class="active">✦</span><span>♡</span></div>
+        </div>
+        <div class="floating-note note-a"><b>错峰提醒</b><span>工作日 08:30 入园</span></div>
+        <div class="floating-note note-b"><b>预算余量</b><span>¥236 可自由安排</span></div>
+        <img class="kuromi-photo hero-kuromi" src="assets/img/kuromi-cutout.png" alt="动态库洛米风格旅行伙伴" />
+      </div>
+    </section>
+
+    <section class="quick-grid" aria-label="功能概览">
+      <article><span class="quick-icon">¥</span><div><b>预算反推菜单</b><p>按金额、人数、餐次自动组合。</p></div></article>
+      <article><span class="quick-icon">⌖</span><div><b>离线定位匹配</b><p>浏览器定位后匹配最近省会。</p></div></article>
+      <article><span class="quick-icon">↗</span><div><b>错峰路线生成</b><p>自动分配景点、餐食与预算。</p></div></article>
+      <article><span class="quick-icon">▦</span><div><b>全国资料检索</b><p>34 地区资料可搜索筛选。</p></div></article>
+    </section>
+
+    <section class="section-block" id="budget">
+      <div class="section-heading">
+        <div><span class="section-kicker">01 · SMART BUDGET</span><h2>只有这些钱，今天能吃什么地方特色美食？</h2><p>输入预算、人数和省份，先生成一份有地方代表性的省域菜单。</p></div>
+        <span class="section-badge">实时组合 · 本地计算</span>
+      </div>
+
+      <div class="feature-shell">
+        <form class="control-panel" id="budgetForm">
+          <label>预算金额（元）<input id="foodBudget" type="number" min="10" max="5000" value="120" required /></label>
+          <label>用餐人数<select id="foodPeople"><option value="1">1 人</option><option value="2" selected>2 人</option><option value="3">3 人</option><option value="4">4 人</option><option value="6">6 人</option></select></label>
+          <label>目标地区<select id="foodRegion"><option value="all">全国随机灵感</option></select></label>
+          <label>偏好口味<select id="foodTaste"><option value="all">不限口味</option><option value="spicy">偏辣</option><option value="light">清淡</option><option value="snack">小吃优先</option><option value="meal">正餐优先</option></select></label>
+          <button class="primary-button full" type="submit">生成今日菜单 <span>✦</span></button>
+          <p class="form-tip">价格为课程项目中的参考区间，不代表实时成交价。</p>
+        </form>
+
+        <div class="result-panel" id="budgetResult">
+          <div class="empty-state">
+            <div class="empty-orb">¥</div>
+            <h3>等待你的预算</h3>
+            <p>系统会从 680 道代表美食中组合一份不超预算的省域菜单。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="choice-solver" id="choiceSolver">
+        <div class="choice-copy">
+          <span class="section-kicker">CHOICE HELPER · RANDOM 408</span>
+          <h3>只有这些钱，今天可以吃什么？</h3>
+          <p>不再按省份强制推荐，而是直接按预算、口味、场景和价格区间从已校验的 408 条小吃数据里随机组合，解决“想吃点什么”的选择困难。</p>
+        </div>
+        <form class="choice-form" id="snackForm">
+          <label>今日可花（元）<input id="snackBudget" type="number" min="6" max="1000" value="60" required /></label>
+          <label>人数<select id="snackPeople"><option value="1" selected>1 人</option><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option></select></label>
+          <label>想要的口味<select id="snackTaste"><option value="all">都可以</option><option value="甜品">甜品</option><option value="清淡">清淡</option><option value="偏辣">偏辣</option><option value="爆辣">爆辣</option><option value="早餐">早餐</option><option value="夜市">夜市</option><option value="肉食">肉食</option><option value="素食友好">素食友好</option></select></label>
+          <label>单份价格<select id="snackPriceBand"><option value="all">不限</option><option value="low">20 元以内</option><option value="mid" selected>20—50 元</option><option value="high">50 元以上</option></select></label>
+          <button class="primary-button full" type="submit">帮我做选择 <span>✦</span></button>
+        </form>
+        <div class="snack-result" id="snackResult">
+          <div class="empty-state slim"><div class="empty-orb">?</div><h3>等你给预算</h3><p>这里会输出不依赖省份的今日小吃组合。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block soft-section" id="location">
+      <div class="section-heading">
+        <div><span class="section-kicker">02 · NEARBY FLAVOR</span><h2>定位或选择地点，发现附近风味</h2><p>支持浏览器定位，也可以手动选择省级地区；推荐会调用新增 408 条小吃数据集。</p></div>
+        <span class="section-badge">隐私友好 · 不上传位置</span>
+      </div>
+
+      <div class="location-layout">
+        <div class="location-card">
+          <div class="location-radar"><span></span><i></i><b>⌖</b></div>
+          <h3>让味蕾先认识这座城</h3>
+          <p>点击定位后，仅在当前浏览器中计算最近省级地区，不会上传或保存经纬度。</p>
+          <button class="primary-button" id="locateButton">获取我的位置 <span>⌖</span></button>
+          <button class="text-button" id="demoLocation">使用演示位置：武汉</button>
+          <div class="manual-location">
+            <label>或者自己选择位置<select id="manualLocation"><option value="">请选择省级地区</option></select></label>
+            <label>口味偏好<select id="manualTaste"><option value="all">都可以</option><option value="甜品">甜品</option><option value="清淡">清淡</option><option value="偏辣">偏辣</option><option value="爆辣">爆辣</option><option value="早餐">早餐</option><option value="夜市">夜市</option></select></label>
+            <button class="ghost-button full" id="manualLocationButton" type="button">按我选择的位置推荐</button>
+          </div>
+        </div>
+        <div class="location-result" id="locationResult">
+          <div class="location-placeholder">
+            <span>◌</span>
+            <p>定位结果将在这里展示</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="planner">
+      <div class="section-heading">
+        <div><span class="section-kicker">03 · TRIP PLANNER</span><h2>一键生成精细化旅行方案</h2><p>综合地区、天数、预算、节奏和细分出行时段，输出每日路线、餐食、费用与地图点位。</p></div>
+        <span class="section-badge">可导出 · 可收藏</span>
+      </div>
+
+      <div class="planner-grid">
+        <form class="planner-form" id="plannerForm">
+          <div class="form-grid two">
+            <label>目标地区<select id="tripRegion" required></select></label>
+            <label>出行天数<select id="tripDays"><option value="1">1 天</option><option value="2">2 天</option><option value="3" selected>3 天</option><option value="4">4 天</option><option value="5">5 天</option><option value="6">6 天</option><option value="7">7 天</option><option value="8">8 天</option><option value="9">9 天</option><option value="10">10 天</option></select></label>
+            <label>总预算（元/人）<input id="tripBudget" type="number" min="100" max="50000" value="1500" /></label>
+            <label>旅行节奏<select id="tripPace"><option value="relaxed">松弛慢游</option><option value="balanced" selected>均衡充实</option><option value="intense">高效打卡</option></select></label>
+            <label>出行时段<select id="tripSeason"><option>3—4月 花期与城市漫游</option><option>5—6月 初夏轻徒步</option><option selected>7—8月 避暑与夜游</option><option>9—10月 秋景与人文线</option><option>11—12月 初冬温泉与博物馆</option><option>1—2月 年味雪景与室内展馆</option><option>节假日 高峰避让方案</option></select></label>
+            <label>同行人数<select id="tripPeople"><option value="1">1 人</option><option value="2" selected>2 人</option><option value="3">3 人</option><option value="4">4 人</option><option value="6">6 人</option></select></label>
+          </div>
+          <div class="toggle-row"><label class="switch"><input id="avoidPeak" type="checkbox" checked /><span></span></label><div><b>优先错峰</b><small>避开正午和晚餐客流高峰</small></div></div>
+          <button class="primary-button full" type="submit">生成完整行程 <span>→</span></button>
+        </form>
+
+        <aside class="planner-summary" id="plannerSummary">
+          <div class="summary-top"><span>预算健康度</span><b id="budgetHealth">—</b></div>
+          <div class="budget-ring" id="budgetRing"><div><strong>0%</strong><span>已分配</span></div></div>
+          <div class="summary-list">
+            <p><span>交通建议</span><b>生成后显示</b></p>
+            <p><span>适合时段</span><b>生成后显示</b></p>
+            <p><span>推荐餐食</span><b>生成后显示</b></p>
+          </div>
+        </aside>
+      </div>
+      <div class="itinerary-output" id="itineraryOutput"></div>
+      <img class="kuromi-photo planner-kuromi" src="assets/img/kuromi-cutout.png" alt="动态库洛米风格旅行伙伴" />
+    </section>
+
+    <section class="section-block soft-section" id="explore">
+      <div class="section-heading">
+        <div><span class="section-kicker">04 · CHINA DIRECTORY</span><h2>中国省级地区资料库</h2><p>覆盖 23 个省、5 个自治区、4 个直辖市和 2 个特别行政区。</p></div>
+        <span class="section-badge">34 地区 · 1768 条整合数据</span>
+      </div>
+
+      <div class="explore-toolbar">
+        <div class="search-box"><span>⌕</span><input id="regionSearch" placeholder="搜索省份、城市、美食或景点" /></div>
+        <div class="filter-tabs" id="typeFilters">
+          <button class="active" data-type="all">全部</button>
+          <button data-type="省">省</button>
+          <button data-type="自治区">自治区</button>
+          <button data-type="直辖市">直辖市</button>
+          <button data-type="特别行政区">特别行政区</button>
+        </div>
+      </div>
+      <img class="kuromi-photo explore-kuromi" src="assets/img/kuromi-cutout.png" alt="动态库洛米风格旅行伙伴" />
+      <div class="region-grid" id="regionGrid"></div>
+      <button class="ghost-button center-button" id="showMoreRegions">显示更多地区</button>
+    </section>
+
+    <section class="section-block" id="insights">
+      <div class="section-heading">
+        <div><span class="section-kicker">05 · DATA INSIGHTS</span><h2>全国美食与旅行数据看板</h2><p>通过前端 Canvas 绘制价格、门票、地区类型与新增小吃数据分布，无需外部图表库。</p></div>
+        <span class="section-badge">纯前端可视化</span>
+      </div>
+
+      <div class="metric-row" id="metricRow"></div>
+      <div class="chart-grid">
+        <article class="chart-card"><div class="chart-title"><div><b>地区类型构成</b><span>省级行政区数量</span></div><em>34</em></div><canvas id="typeChart" width="580" height="320"></canvas></article>
+        <article class="chart-card"><div class="chart-title"><div><b>人均日预算参考</b><span>经济型 / 舒适型 / 品质型</span></div><em>¥</em></div><canvas id="budgetChart" width="580" height="320"></canvas></article>
+        <article class="chart-card wide"><div class="chart-title"><div><b>代表地区美食均价</b><span>按美食参考价格区间中值计算</span></div><em>TOP 12</em></div><canvas id="foodChart" width="1180" height="360"></canvas></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><span class="brand-mark mini">✦</span><div><b>紫境食旅</b><small>纯前端 · 离线数据 · 本地运行</small></div></div>
+    <p>课程项目演示站点｜所有价格、门票和路线仅作学习与行程预算参考。</p>
+    <a href="#home">回到顶部 ↑</a>
+  </footer>
+
+  <dialog id="detailDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="关闭">×</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <dialog id="favoriteDialog">
+    <button class="dialog-close" id="favoriteClose" aria-label="关闭">×</button>
+    <div class="dialog-heading"><span>MY COLLECTION</span><h2>我的收藏</h2></div>
+    <div id="favoriteList"></div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

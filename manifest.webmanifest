@@ -1,0 +1,16 @@
+{
+  "name": "紫境食旅 · 中国美食与旅行规划",
+  "short_name": "紫境食旅",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f1ff",
+  "theme_color": "#8f72d8",
+  "description": "预算美食、随机小吃、定位推荐与旅行规划。",
+  "icons": [
+    {
+      "src": "assets/img/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
